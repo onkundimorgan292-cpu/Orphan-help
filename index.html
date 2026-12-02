@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisii Children's December Relief | International Support Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121216',
+            card: '#18181E',
+            gold: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#D4AF37',
+              600: '#B59020',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #A88318 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 60%, #B59020 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .gold-glow {
+      box-shadow: 0 10px 35px -10px rgba(212, 175, 55, 0.22);
+    }
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+    .live-dot-1 { animation: dotPulse 1.5s infinite ease-in-out 0s; }
+    .live-dot-2 { animation: dotPulse 1.5s infinite ease-in-out 0.25s; }
+    .live-dot-3 { animation: dotPulse 1.5s infinite ease-in-out 0.5s; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-black pb-24">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-black font-serif font-bold text-lg shadow-md">
+          K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-bold text-sm sm:text-base tracking-wide text-white">KISII HOPE RELIEF</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-semibold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-1"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-2"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-3"></span>
+              LIVE
+            </span>
+          </div>
+          <p class="text-[11px] text-zinc-400">Kisii County, Kenya • International Supporter Portal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="currencySelector" onchange="changeCurrency(this.value)" aria-label="Currency"
+          class="bg-card text-gold-400 text-xs font-semibold px-2.5 py-2 rounded-xl gold-border focus:outline-none cursor-pointer">
+          <option value="USD">USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="CAD">CAD ($)</option>
+          <option value="AUD">AUD ($)</option>
+        </select>
+
+        <button onclick="openSettingsModal()" title="Organizer Settings"
+          class="p-2 rounded-xl bg-card hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25)"
+          class="gold-gradient text-black font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-lg hover:brightness-105 active:scale-95 transition">
+          Donate / Gift
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-4 pt-6 pb-8">
+    <div class="grid lg:grid-cols-12 gap-6 items-center">
+      <!-- Left Appeal Copy & Live Grassroots Progress -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card gold-border text-xs text-gold-300 font-medium">
+          <span class="flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 live-dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 live-dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 live-dot-3"></span>
+          </span>
+          <span>December 2026 Outreach • Kisii, Kenya</span>
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight text-white">
+          Bring Warm Meals, Dignity &amp; <span class="gold-text">December Joy</span> to Orphaned Children in Kisii
+        </h1>
+
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          Every child deserves to feel remembered during December. At our community care home in <strong class="text-white">Kisii, Kenya</strong>, we are gathering international friends and kind-hearted sponsors to provide daily hot meals, clean clothing, warm blankets, and January school essentials for orphaned and vulnerable children. Even a small gift from abroad directly fills plates and brings genuine smiles this holiday season.
+        </p>
+
+        <!-- Live Active Grassroots Progress Card -->
+        <div class="bg-card rounded-2xl p-4 sm:p-5 gold-border gold-glow space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-400 tracking-wide">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-1"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-2"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-3"></span>
+                LIVE ACTIVE PROGRESS
+              </span>
+              <span class="text-xs text-zinc-400 hidden sm:inline">Updated Today</span>
+            </div>
+            <span id="heroPercentBadge" class="text-xs font-bold text-gold-400">12% Funded</span>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <div>
+              <span id="heroRaisedDisplay" class="text-2xl sm:text-3xl font-bold text-white">$145</span>
+              <span class="text-xs sm:text-sm text-zinc-400"> raised of <strong id="heroGoalDisplay" class="text-zinc-200">$1,200</strong> December goal</span>
+            </div>
+            <span id="heroSupportersCount" class="text-xs text-gold-300 font-medium">6 abroad gifts</span>
+          </div>
+
+          <!-- Progress Bar with 3-Dot Live Tip -->
+          <div class="relative w-full h-3 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+            <div id="heroProgressBar" class="h-full gold-gradient rounded-full transition-all duration-500 flex items-center justify-end pr-1" style="width: 12.1%">
+              <span class="flex items-center gap-0.5">
+                <span class="w-1 h-1 rounded-full bg-black live-dot-1"></span>
+                <span class="w-1 h-1 rounded-full bg-black live-dot-2"></span>
+                <span class="w-1 h-1 rounded-full bg-black live-dot-3"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-zinc-400">
+            <span>100% goes directly to meals, clothing &amp; holiday care</span>
+            <span class="text-emerald-400 font-medium">✓ Photo &amp; receipt updates shared</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25)"
+            class="sm:col-span-2 gold-gradient text-black font-bold text-sm py-3.5 px-5 rounded-xl shadow-lg hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>Gift Once or Monthly</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button onclick="openCreateModal()"
+            class="bg-card hover:bg-zinc-800 text-gold-300 font-semibold text-sm py-3.5 px-4 rounded-xl gold-border transition flex items-center justify-center gap-1.5">
+            <span>+ Create Project</span>
+          </button>
+        </div>
+
+        <!-- Direct Contact & Share Strip (WhatsApp, Email, Share) -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <a id="heroWhatsappLink" href="#" target="_blank" rel="noopener"
+            class="bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/35 text-emerald-300 rounded-xl py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>WhatsApp Help</span>
+          </a>
+
+          <a id="heroEmailLink" href="#"
+            class="bg-card hover:bg-zinc-800 border border-zinc-700 text-zinc-200 rounded-xl py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 shrink-0 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Email Us</span>
+          </a>
+
+          <button onclick="shareAppeal()"
+            class="bg-card hover:bg-zinc-800 gold-border text-gold-300 rounded-xl py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Share Appeal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Dignified Centerpiece Photo Showcase -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden gold-border gold-glow bg-card group">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-zinc-900">
+            <img id="heroShowcaseImg"
+              src="25381.jpg"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80';"
+              alt="Children sharing a meal together in Kisii, Kenya"
+              class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-[1.02]" />
+          </div>
+
+          <!-- Top Badges on Photo -->
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold-500/40 text-[11px] font-semibold text-gold-300">
+              Kisii Community Care • Kenya
+            </span>
+            <label for="heroPhotoInput" title="Replace Photo from Phone"
+              class="cursor-pointer px-2.5 py-1 rounded-full bg-obsidian/85 hover:bg-black backdrop-blur-md border border-zinc-700 text-[11px] text-zinc-200 font-medium transition">
+              Change Photo
+            </label>
+            <input id="heroPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleHeroPhotoUpload(event)" />
+          </div>
+
+          <!-- Bottom Story Overlay -->
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian via-obsidian/90 to-transparent p-4 pt-12">
+            <p class="text-xs text-gold-300 font-semibold uppercase tracking-wider">Why Your Gift Matters Today</p>
+            <p class="text-sm text-white font-medium mt-0.5 leading-snug">
+              "Sharing warm rice, greens, and clean water together—help us make this December unforgettable for every child here."
+            </p>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <button onclick="openDonateModal('Warm December Meals & Holiday Pack', 15)"
+                class="gold-gradient text-black font-bold text-xs px-3.5 py-2 rounded-lg shadow hover:brightness-105 transition">
+                Sponsor Meals (<span class="js-price" data-usd="15">$15</span>)
+              </button>
+              <span class="text-[11px] text-zinc-400">Verified Local Outreach</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Impact Gift Tiers -->
+  <section class="max-w-5xl mx-auto px-4 py-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+      <div>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-white">Choose a December Gift</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">Select any amount—choose <strong class="text-zinc-200">Give Once</strong> or <strong class="text-gold-300">Monthly Support</strong> at checkout.</p>
+      </div>
+      <span class="text-xs text-gold-400 font-medium">Instant Receipt &amp; Notification Sent</span>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <button onclick="openDonateModal('Hot December Meals for 5 Children', 15)"
+        class="text-left bg-card hover:bg-zinc-800/90 p-4 rounded-2xl gold-border transition group">
+        <div class="flex items-center justify-between">
+          <span class="text-lg sm:text-xl font-bold text-gold-400 js-price" data-usd="15">$15</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">Meals</span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-white mt-2 group-hover:text-gold-300 transition">Warm Holiday Meals</p>
+        <p class="text-[11px] text-zinc-400 mt-1">Feeds 5 children nutritious rice, beans, vegetables &amp; fruit.</p>
+      </button>
+
+      <button onclick="openDonateModal('New December Outfit & Sandals', 30)"
+        class="text-left bg-card hover:bg-zinc-800/90 p-4 rounded-2xl gold-border transition group">
+        <div class="flex items-center justify-between">
+          <span class="text-lg sm:text-xl font-bold text-gold-400 js-price" data-usd="30">$30</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">Clothing</span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-white mt-2 group-hover:text-gold-300 transition">Holiday Outfit &amp; Shoes</p>
+        <p class="text-[11px] text-zinc-400 mt-1">Provides clean December clothes and sturdy footwear for one child.</p>
+      </button>
+
+      <button onclick="openDonateModal('Warm Blanket, Mattress & Hygiene Kit', 50)"
+        class="text-left bg-card hover:bg-zinc-800/90 p-4 rounded-2xl gold-border transition group">
+        <div class="flex items-center justify-between">
+          <span class="text-lg sm:text-xl font-bold text-gold-400 js-price" data-usd="50">$50</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Most Needed</span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-white mt-2 group-hover:text-gold-300 transition">Bedding &amp; Care Kit</p>
+        <p class="text-[11px] text-zinc-400 mt-1">Heavy fleece blanket, bedsheet, soap, and hygiene essentials.</p>
+      </button>
+
+      <button onclick="openDonateModal('Full December Celebration & School Pack', 100)"
+        class="text-left bg-card hover:bg-zinc-800/90 p-4 rounded-2xl gold-border transition group">
+        <div class="flex items-center justify-between">
+          <span class="text-lg sm:text-xl font-bold text-gold-400 js-price" data-usd="100">$100</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">Sponsor</span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-white mt-2 group-hover:text-gold-300 transition">Full Child Care Bundle</p>
+        <p class="text-[11px] text-zinc-400 mt-1">December celebration feast plus January school uniform &amp; books.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- Active Fundraiser Projects + Built-In Project Creator -->
+  <section id="projectsSection" class="max-w-5xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-white">Active Fundraiser Projects</h2>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-semibold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-3"></span>
+            ACTIVE
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-400">Support a specific need in Kisii or create and publish a new fundraiser drive.</p>
+      </div>
+
+      <button onclick="openCreateModal()"
+        class="gold-gradient text-black font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow hover:brightness-105 transition flex items-center gap-1.5">
+        <span>+ Create Fundraiser Project</span>
+      </button>
+    </div>
+
+    <div id="projectsGrid" class="grid md:grid-cols-2 gap-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- Accepted International Payment Modes -->
+  <section class="max-w-5xl mx-auto px-4 py-6">
+    <div class="bg-card rounded-2xl p-5 sm:p-6 gold-border space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-white">International Payment Methods Supported</h2>
+          <p class="text-xs sm:text-sm text-zinc-400">Built specifically for donors in the USA, UK, Europe, Canada &amp; Australia—zero local Till codes required.</p>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-gold-300 font-medium self-start">
+          Direct Abroad-to-Kenya Delivery
+        </span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25, 'Remitly')"
+          class="bg-surface hover:bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 hover:border-gold-500/40 text-left transition">
+          <p class="text-xs font-bold text-gold-400">1. Remitly</p>
+          <p class="text-[11px] text-zinc-400 mt-1">Fastest USD/GBP/EUR/CAD transfer to our Kenya mobile line.</p>
+        </button>
+
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25, 'Sendwave / WorldRemit')"
+          class="bg-surface hover:bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 hover:border-gold-500/40 text-left transition">
+          <p class="text-xs font-bold text-gold-400">2. Sendwave / WorldRemit</p>
+          <p class="text-[11px] text-zinc-400 mt-1">Zero-fee mobile remittance directly to our verified recipient.</p>
+        </button>
+
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25, 'Wise Transfer')"
+          class="bg-surface hover:bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 hover:border-gold-500/40 text-left transition">
+          <p class="text-xs font-bold text-gold-400">3. Wise (TransferWise)</p>
+          <p class="text-[11px] text-zinc-400 mt-1">Real exchange rate international transfer from 40+ countries.</p>
+        </button>
+
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 25, 'Card / PayPal')"
+          class="bg-surface hover:bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 hover:border-gold-500/40 text-left transition">
+          <p class="text-xs font-bold text-gold-400">4. Visa / Mastercard / PayPal</p>
+          <p class="text-[11px] text-zinc-400 mt-1">One-time or recurring monthly support via global card or PayPal.</p>
+        </button>
+
+        <button onclick="openDonateModal('December Joy & Daily Meals Drive', 50, 'SWIFT Bank Wire')"
+          class="bg-surface hover:bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 hover:border-gold-500/40 text-left transition">
+          <p class="text-xs font-bold text-gold-400">5. SWIFT Bank Wire</p>
+          <p class="text-[11px] text-zinc-400 mt-1">Ideal for church groups, family sponsors &amp; larger donations.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent International Gifts & Transparency Ledger -->
+  <section class="max-w-5xl mx-auto px-4 py-6">
+    <div class="grid lg:grid-cols-12 gap-5">
+      <!-- Live Supporter Feed -->
+      <div class="lg:col-span-7 bg-card rounded-2xl p-5 gold-border">
+        <div class="flex items-center justify-between mb-3.5">
+          <div class="flex items-center gap-2">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-white">Recent Abroad Supporters</h3>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-1"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-2"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-3"></span>
+            </span>
+          </div>
+          <span class="text-xs text-zinc-400">Verified Receipts</span>
+        </div>
+
+        <div id="supportersFeed" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Accountability & Direct Contact Card -->
+      <div class="lg:col-span-5 bg-card rounded-2xl p-5 gold-border flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <h3 class="font-serif text-base sm:text-lg font-bold text-white">Accountability &amp; Direct Contact</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            We believe donors abroad deserve complete clarity. Every gift receives a unique tracking reference, and we share purchase receipts and December meal updates directly via WhatsApp or Email.
+          </p>
+          <ul class="space-y-2 text-xs text-zinc-300">
+            <li class="flex items-start gap-2">
+              <span class="text-gold-400 font-bold">✓</span>
+              <span><strong>Location:</strong> Kisii County, Kenya</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold-400 font-bold">✓</span>
+              <span><strong>Direct WhatsApp Line:</strong> <span id="displayWhatsappNumber" class="text-white font-semibold">+254 788 245 106</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-gold-400 font-bold">✓</span>
+              <span><strong>Child Dignity Guarantee:</strong> Respectful updates without exploitative imagery.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-zinc-800">
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Chat on WhatsApp (+254788245106)</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a id="footerEmailLink" href="#"
+              class="bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-xs py-2.5 px-3 rounded-xl text-center transition">
+              Email Organizer
+            </a>
+            <button onclick="shareAppeal()"
+              class="bg-surface hover:bg-zinc-800 gold-border text-gold-300 font-semibold text-xs py-2.5 px-3 rounded-xl text-center transition">
+              Share Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Help Button -->
+  <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener"
+    class="fixed bottom-4 right-4 z-40 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-3 rounded-full shadow-2xl border border-emerald-400/40 flex items-center gap-2 transition active:scale-95">
+    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span>Need Help? WhatsApp Us</span>
+  </a>
+
+  <!-- DONATE / GIFT MODAL (Give Once vs Monthly + Remits + Instant Notification) -->
+  <div id="donateModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-card w-full max-w-lg rounded-2xl gold-border shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 bg-surface border-b border-zinc-800 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">International Gift Checkout</span>
+            <h3 id="donateModalProjectTitle" class="font-serif text-base font-bold text-white">December Joy &amp; Daily Meals Drive</h3>
+          </div>
+          <button onclick="closeDonateModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+            ✕
+          </button>
+        </div>
+
+        <!-- Step 1: Gift Setup & Payment Mode -->
+        <div id="donateStep1" class="p-5 space-y-4">
+          <!-- Give Once vs Monthly Toggle -->
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Gift Frequency</label>
+            <div class="grid grid-cols-2 gap-2 p-1 bg-obsidian rounded-xl border border-zinc-800">
+              <button type="button" id="freqOnceBtn" onclick="setGiftFrequency('Once')"
+                class="py-2 px-3 rounded-lg text-xs font-bold gold-gradient text-black transition">
+                Give Once
+              </button>
+              <button type="button" id="freqMonthlyBtn" onclick="setGiftFrequency('Monthly')"
+                class="py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition">
+                Monthly Support ♥
+              </button>
+            </div>
+            <p id="freqHelperText" class="text-[11px] text-zinc-400 mt-1.5">
+              One-time December gift—includes instant email/WhatsApp receipt notification.
+            </p>
+          </div>
+
+          <!-- Amount Selection -->
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Select or Enter Amount (<span id="modalCurrencyCode">USD</span>)</label>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <button type="button" onclick="setModalAmount(15)" class="py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-gold-300">$15</button>
+              <button type="button" onclick="setModalAmount(30)" class="py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-gold-300">$30</button>
+              <button type="button" onclick="setModalAmount(50)" class="py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-gold-300">$50</button>
+              <button type="button" onclick="setModalAmount(100)" class="py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-gold-300">$100</button>
+            </div>
+            <input id="donateAmountInput" type="number" min="1" value="25"
+              class="w-full bg-obsidian border border-zinc-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none" />
+          </div>
+
+          <!-- Abroad Payment Mode Selector (Includes Remits) -->
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Choose International Payment Mode</label>
+            <select id="paymentModeSelect" onchange="updatePaymentInstructions()"
+              class="w-full bg-obsidian border border-zinc-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="Remitly">Remitly (Fast International Remittance to Kenya)</option>
+              <option value="Sendwave / WorldRemit">Sendwave / WorldRemit (Zero-Fee Mobile Remit)</option>
+              <option value="Wise Transfer">Wise (Low-Fee Global Bank / Mobile Transfer)</option>
+              <option value="Card / PayPal">Visa / Mastercard / PayPal International</option>
+              <option value="SWIFT Bank Wire">International SWIFT Bank Wire</option>
+            </select>
+
+            <!-- Dynamic Payment Details Box -->
+            <div id="paymentInstructionBox" class="mt-2.5 p-3.5 rounded-xl bg-obsidian border border-gold-500/30 text-xs space-y-1.5">
+              <!-- Filled dynamically -->
+            </div>
+          </div>
+
+          <!-- Donor Info for Notification & Receipt -->
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Your Name (or "Friend Abroad")</label>
+              <input id="donorNameInput" type="text" placeholder="e.g., Sarah M. (USA)"
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Your Email or WhatsApp (For Receipt)</label>
+              <input id="donorContactInput" type="text" placeholder="you@email.com or +1..."
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <button type="button" onclick="completeGiftAndNotify()"
+            class="w-full gold-gradient text-black font-bold text-sm py-3.5 px-4 rounded-xl shadow-lg hover:brightness-105 transition">
+            Confirm Gift &amp; Send Instant Notification
+          </button>
+        </div>
+
+        <!-- Step 2: Instant Notification & Receipt Confirmation -->
+        <div id="donateStep2" class="hidden p-5 space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-1.5">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto font-bold text-lg">
+              ✓
+            </div>
+            <h4 class="font-serif text-base font-bold text-white">Gift Registered &amp; Notification Sent!</h4>
+            <p id="receiptSummaryText" class="text-xs text-zinc-300 leading-relaxed"></p>
+            <p class="text-[11px] font-mono text-gold-300 pt-1">Reference ID: <span id="receiptRefId">KCDR-2026-8492</span></p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs text-zinc-400 text-center">Send your instant gift notification directly to our Kisii coordinator:</p>
+            <a id="receiptWhatsappNotifyBtn" href="#" target="_blank" rel="noopener"
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+              <span>Send Receipt Notification via WhatsApp</span>
+            </a>
+            <a id="receiptEmailNotifyBtn" href="#"
+              class="w-full bg-surface hover:bg-zinc-800 gold-border text-gold-300 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+              <span>Send Copy to Email Notification</span>
+            </a>
+          </div>
+
+          <button type="button" onclick="closeDonateModal()"
+            class="w-full text-xs text-zinc-400 hover:text-white py-2">
+            Return to Campaign Page
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE FUNDRAISER PROJECT MODAL -->
+  <div id="createProjectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-card w-full max-w-lg rounded-2xl gold-border shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 bg-surface border-b border-zinc-800 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Fundraiser Studio</span>
+            <h3 class="font-serif text-base font-bold text-white">Create New Fundraiser Project</h3>
+          </div>
+          <button onclick="closeCreateModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">✕</button>
+        </div>
+
+        <form onsubmit="submitNewProject(event)" class="p-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Project Title</label>
+            <input id="newProjTitle" type="text" required placeholder="e.g., January School Uniforms & Books for 18 Kids"
+              class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Target Goal (USD)</label>
+              <input id="newProjGoal" type="number" min="20" required value="450"
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Starting Raised (USD)</label>
+              <input id="newProjRaised" type="number" min="0" required value="35"
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Category Tag</label>
+            <select id="newProjCategory"
+              class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400">
+              <option value="December Meals & Joy">December Meals &amp; Joy</option>
+              <option value="Education & School Supplies">Education &amp; School Supplies</option>
+              <option value="Clothing & Warm Bedding">Clothing &amp; Warm Bedding</option>
+              <option value="Healthcare & Clean Water">Healthcare &amp; Clean Water</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Compelling Description for Abroad Sponsors</label>
+            <textarea id="newProjDesc" rows="3" required placeholder="Describe the children's need clearly and what each gift buys..."
+              class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full gold-gradient text-black font-bold text-sm py-3 px-4 rounded-xl shadow-lg hover:brightness-105 transition">
+            Publish Fundraiser Project Live
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIZER SETTINGS MODAL -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-card w-full max-w-lg rounded-2xl gold-border shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 bg-surface border-b border-zinc-800 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Organizer Controls</span>
+            <h3 class="font-serif text-base font-bold text-white">Update Contact &amp; Remittance Details</h3>
+          </div>
+          <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">✕</button>
+        </div>
+
+        <form onsubmit="saveOrganizerSettings(event)" class="p-5 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Recipient Full Name (For Remitly / Sendwave / Wise)</label>
+            <input id="setRecipientName" type="text" required
+              class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp &amp; Remit Receiving Number</label>
+              <input id="setWhatsapp" type="text" required
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Organizer Email</label>
+              <input id="setEmail" type="email" required
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Wise Tag / Email</label>
+              <input id="setWise" type="text"
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">PayPal / Global Link</label>
+              <input id="setPaypal" type="text"
+                class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">SWIFT / Bank Wire Details</label>
+            <input id="setSwift" type="text"
+              class="w-full bg-obsidian border border-zinc-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white" />
+          </div>
+
+          <button type="submit"
+            class="w-full gold-gradient text-black font-bold text-sm py-3 px-4 rounded-xl shadow-lg hover:brightness-105 transition">
+            Save Organizer Details
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 text-gold-300 border border-gold-500/40 px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    const CURRENCY_CONFIG = {
+      USD: { symbol: '$', rate: 1.0 },
+      GBP: { symbol: '£', rate: 0.79 },
+      EUR: { symbol: '€', rate: 0.92 },
+      CAD: { symbol: 'CA$', rate: 1.38 },
+      AUD: { symbol: 'A$', rate: 1.52 }
+    };
+
+    const DEFAULT_STATE = {
+      currency: 'USD',
+      organizer: {
+        recipientName: 'Kisii Hope Children Coordinator',
+        whatsapp: '+254788245106',
+        email: 'kisiihoperelief@gmail.com',
+        wise: 'wise.com/pay/kisiihoperelief',
+        paypal: 'paypal.me/kisiihoperelief',
+        swift: 'Equity Bank Kenya • SWIFT: EQBLKENA • Kisii Branch'
+      },
+      heroRaisedUSD: 145,
+      heroGoalUSD: 1200,
+      heroPhoto: '25381.jpg',
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'December Holiday Feast & Warm Clothes',
+          category: 'December Meals & Joy',
+          raisedUSD: 145,
+          goalUSD: 1200,
+          description: 'Providing daily nutritious meals, festive December celebration dishes, and clean holiday outfits for orphaned children in Kisii.'
+        },
+        {
+          id: 'proj-2',
+          title: 'Warm Blankets, Bedding & School Shoes',
+          category: 'Clothing & Warm Bedding',
+          raisedUSD: 85,
+          goalUSD: 650,
+          description: 'Equipping every child with warm fleece blankets for chilly Kisii nights plus sturdy school shoes ahead of January classes.'
+        }
+      ],
+      supporters: [
+        { name: 'Grace W. (UK)', amountUSD: 40, frequency: 'Once', method: 'Remitly', time: '2 hours ago' },
+        { name: 'David & Claire (USA)', amountUSD: 50, frequency: 'Monthly', method: 'Wise Transfer', time: 'Yesterday' },
+        { name: 'Brian K. (Canada)', amountUSD: 30, frequency: 'Once', method: 'Sendwave', time: '2 days ago' },
+        { name: 'Hannah M. (Germany)', amountUSD: 25, frequency: 'Once', method: 'Card / PayPal', time: '3 days ago' }
+      ]
+    };
+
+    let appState = JSON.parse(localStorage.getItem('kisii_relief_state_v2')) || DEFAULT_STATE;
+    // Ensure provided WhatsApp number is enforced if default
+    if (!appState.organizer.whatsapp || appState.organizer.whatsapp === '+254700000000') {
+      appState.organizer.whatsapp = '+254788245106';
+    }
+
+    let activeGiftFrequency = 'Once';
+    let activeProjectTitle = 'December Joy & Daily Meals Drive';
+
+    function saveState() {
+      localStorage.setItem('kisii_relief_state_v2', JSON.stringify(appState));
+    }
+
+    function formatMoney(usdAmount) {
+      const cfg = CURRENCY_CONFIG[appState.currency] || CURRENCY_CONFIG.USD;
+      const converted = Math.round(usdAmount * cfg.rate);
+      return `${cfg.symbol}${converted.toLocaleString()}`;
+    }
+
+    function cleanPhoneDigits(phone) {
+      return (phone || '+254788245106').replace(/[^0-9]/g, '');
+    }
+
+    function buildWhatsAppUrl(message) {
+      const digits = cleanPhoneDigits(appState.organizer.whatsapp);
+      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderAll() {
+      document.getElementById('currencySelector').value = appState.currency;
+
+      // Hero progress
+      const pct = Math.min(100, Math.round((appState.heroRaisedUSD / appState.heroGoalUSD) * 100));
+      document.getElementById('heroRaisedDisplay').textContent = formatMoney(appState.heroRaisedUSD);
+      document.getElementById('heroGoalDisplay').textContent = formatMoney(appState.heroGoalUSD);
+      document.getElementById('heroPercentBadge').textContent = `${pct}% Funded`;
+      document.getElementById('heroProgressBar').style.width = `${Math.max(8, pct)}%`;
+      document.getElementById('heroSupportersCount').textContent = `${appState.supporters.length + 2} abroad gifts`;
+
+      // Photo
+      if (appState.heroPhoto) {
+        document.getElementById('heroShowcaseImg').src = appState.heroPhoto;
+      }
+
+      // Dynamic price tags
+      document.querySelectorAll('.js-price').forEach(el => {
+        const usd = Number(el.getAttribute('data-usd') || 15);
+        el.textContent = formatMoney(usd);
+      });
+
+      // Contact links
+      const waNumber = appState.organizer.whatsapp;
+      document.getElementById('displayWhatsappNumber').textContent = waNumber;
+      const helpMsg = "Hello! I visited the Kisii Children's December Relief page from abroad and would love to ask how I can help.";
+      document.getElementById('heroWhatsappLink').href = buildWhatsAppUrl(helpMsg);
+      document.getElementById('footerWhatsappLink').href = buildWhatsAppUrl(helpMsg);
+      document.getElementById('floatingWhatsappBtn').href = buildWhatsAppUrl(helpMsg);
+
+      const mailSubject = encodeURIComponent("Supporting Orphan Children in Kisii - December Relief");
+      const mailBody = encodeURIComponent("Hello Kisii Hope Relief Team,\n\nI would like to support the children in Kisii this December. Please share any additional details.\n\nWarm regards,");
+      const mailHref = `mailto:${appState.organizer.email}?subject=${mailSubject}&body=${mailBody}`;
+      document.getElementById('heroEmailLink').href = mailHref;
+      document.getElementById('footerEmailLink').href = mailHref;
+
+      // Render Projects
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = appState.projects.map(proj => {
+        const pPct = Math.min(100, Math.round((proj.raisedUSD / proj.goalUSD) * 100));
+        return `
+          <div class="bg-card rounded-2xl p-5 gold-border flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/25">
+                  ${proj.category}
+                </span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-1"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-2"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot-3"></span>
+                  Live
+                </span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-white">${proj.title}</h3>
+              <p class="text-xs text-zinc-300 leading-relaxed">${proj.description}</p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-baseline justify-between text-xs">
+                <span><strong class="text-white text-sm">${formatMoney(proj.raisedUSD)}</strong> <span class="text-zinc-400">raised of ${formatMoney(proj.goalUSD)}</span></span>
+                <span class="text-gold-400 font-bold">${pPct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-zinc-800">
+                <div class="h-full gold-gradient rounded-full" style="width: ${Math.max(8, pPct)}%"></div>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button onclick="openDonateModal('${proj.title.replace(/'/g, "\\'")}', 25)"
+                  class="flex-1 gold-gradient text-black font-bold text-xs py-2.5 px-3 rounded-xl hover:brightness-105 transition">
+                  Gift to Project
+                </button>
+                <button onclick="shareAppeal('${proj.title.replace(/'/g, "\\'")}')"
+                  class="bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
+                  Share
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Supporters Feed
+      const feed = document.getElementById('supportersFeed');
+      feed.innerHTML = appState.supporters.slice(0, 6).map(s => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-surface border border-zinc-800/80">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-white">${s.name}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ${s.frequency === 'Monthly' ? 'bg-gold-500/15 text-gold-300 border border-gold-500/30' : 'bg-zinc-800 text-zinc-300'}">
+                ${s.frequency}
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-400 mt-0.5">via ${s.method} • ${s.time}</p>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-gold-400">+${formatMoney(s.amountUSD)}</span>
+        </div>
+      `).join('');
+    }
+
+    function changeCurrency(newCurrency) {
+      appState.currency = newCurrency;
+      saveState();
+      renderAll();
+    }
+
+    function handleHeroPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appState.heroPhoto = e.target.result;
+        saveState();
+        renderAll();
+        showToast('Showcase photo updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Donate Modal Logic
+    function openDonateModal(projectTitle, usdDefault = 25, preferredMode = 'Remitly') {
+      activeProjectTitle = projectTitle;
+      document.getElementById('donateModalProjectTitle').textContent = projectTitle;
+      document.getElementById('modalCurrencyCode').textContent = appState.currency;
+
+      const cfg = CURRENCY_CONFIG[appState.currency] || CURRENCY_CONFIG.USD;
+      document.getElementById('donateAmountInput').value = Math.round(usdDefault * cfg.rate);
+      document.getElementById('paymentModeSelect').value = preferredMode;
+
+      setGiftFrequency('Once');
+      updatePaymentInstructions();
+
+      document.getElementById('donateStep1').classList.remove('hidden');
+      document.getElementById('donateStep2').classList.add('hidden');
+      document.getElementById('donateModal').classList.remove('hidden');
+    }
+
+    function closeDonateModal() {
+      document.getElementById('donateModal').classList.add('hidden');
+    }
+
+    function setGiftFrequency(freq) {
+      activeGiftFrequency = freq;
+      const onceBtn = document.getElementById('freqOnceBtn');
+      const monthlyBtn = document.getElementById('freqMonthlyBtn');
+      const helper = document.getElementById('freqHelperText');
+
+      if (freq === 'Once') {
+        onceBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold gold-gradient text-black transition';
+        monthlyBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
+        helper.textContent = 'One-time December gift—includes instant email/WhatsApp receipt notification.';
+      } else {
+        monthlyBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold gold-gradient text-black transition';
+        onceBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
+        helper.textContent = 'Recurring monthly sponsorship—we send you a monthly reminder & children progress update.';
+      }
+    }
+
+    function setModalAmount(usdVal) {
+      const cfg = CURRENCY_CONFIG[appState.currency] || CURRENCY_CONFIG.USD;
+      document.getElementById('donateAmountInput').value = Math.round(usdVal * cfg.rate);
+    }
+
+    function updatePaymentInstructions() {
+      const mode = document.getElementById('paymentModeSelect').value;
+      const box = document.getElementById('paymentInstructionBox');
+      const org = appState.organizer;
+
+      const templates = {
+        'Remitly': `
+          <p class="font-bold text-gold-300">Remitly International Transfer Instructions:</p>
+          <p class="text-zinc-300">1. Open <strong>Remitly</strong> &amp; select destination <strong>Kenya</strong> (Mobile Money / Instant Delivery).</p>
+          <p class="text-zinc-300">2. Recipient Name: <strong class="text-white">${org.recipientName}</strong></p>
+          <p class="text-zinc-300">3. Recipient Mobile Number: <strong class="text-emerald-400">${org.whatsapp}</strong></p>
+        `,
+        'Sendwave / WorldRemit': `
+          <p class="font-bold text-gold-300">Sendwave / WorldRemit Instructions:</p>
+          <p class="text-zinc-300">1. Select <strong>Kenya</strong> in Sendwave or WorldRemit.</p>
+          <p class="text-zinc-300">2. Recipient: <strong class="text-white">${org.recipientName}</strong></p>
+          <p class="text-zinc-300">3. Receiving Line: <strong class="text-emerald-400">${org.whatsapp}</strong></p>
+        `,
+        'Wise Transfer': `
+          <p class="font-bold text-gold-300">Wise (TransferWise) Global Instructions:</p>
+          <p class="text-zinc-300">Send via Wise to <strong class="text-white">${org.wise}</strong> or direct to Kenyan mobile <strong class="text-emerald-400">${org.whatsapp}</strong> (${org.recipientName}).</p>
+        `,
+        'Card / PayPal': `
+          <p class="font-bold text-gold-300">Global Card / PayPal Instructions:</p>
+          <p class="text-zinc-300">Contribute via <strong class="text-white">${org.paypal}</strong> or message <strong class="text-emerald-400">${org.whatsapp}</strong> for instant card link.</p>
+        `,
+        'SWIFT Bank Wire': `
+          <p class="font-bold text-gold-300">International SWIFT Bank Wire:</p>
+          <p class="text-zinc-300">Account Name: <strong class="text-white">${org.recipientName}</strong></p>
+          <p class="text-zinc-300">Bank Details: <strong class="text-white">${org.swift}</strong></p>
+        `
+      };
+
+      box.innerHTML = templates[mode] || templates['Remitly'];
+    }
+
+    function completeGiftAndNotify() {
+      const cfg = CURRENCY_CONFIG[appState.currency] || CURRENCY_CONFIG.USD;
+      const enteredAmt = Math.max(1, Number(document.getElementById('donateAmountInput').value) || 25);
+      const usdEquivalent = Math.round(enteredAmt / cfg.rate);
+      const mode = document.getElementById('paymentModeSelect').value;
+      const donorName = document.getElementById('donorNameInput').value.trim() || 'Kind Supporter Abroad';
+      const donorContact = document.getElementById('donorContactInput').value.trim() || 'Not specified';
+      const refId = 'KCDR-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+      // Update live totals
+      appState.heroRaisedUSD += usdEquivalent;
+      const targetProj = appState.projects.find(p => p.title === activeProjectTitle);
+      if (targetProj) {
+        targetProj.raisedUSD += usdEquivalent;
+      }
+      appState.supporters.unshift({
+        name: donorName,
+        amountUSD: usdEquivalent,
+        frequency: activeGiftFrequency,
+        method: mode,
+        time: 'Just now'
+      });
+      saveState();
+      renderAll();
+
+      const formattedGift = `${cfg.symbol}${enteredAmt.toLocaleString()} (${appState.currency})`;
+      document.getElementById('receiptRefId').textContent = refId;
+      document.getElementById('receiptSummaryText').textContent =
+        `Thank you, ${donorName}! Your ${activeGiftFrequency.toLowerCase()} gift of ${formattedGift} via ${mode} for "${activeProjectTitle}" is logged. Notification receipt prepared for ${donorContact}.`;
+
+      const notifyMsg =
+        `Hello Kisii Hope Relief! I have just sent a ${activeGiftFrequency} gift for the children in Kisii.\n\n` +
+        `• Ref ID: ${refId}\n` +
+        `• Donor: ${donorName}\n` +
+        `• Project: ${activeProjectTitle}\n` +
+        `• Amount: ${formattedGift}\n` +
+        `• Payment Mode: ${mode}\n` +
+        `• My Receipt Contact: ${donorContact}`;
+
+      document.getElementById('receiptWhatsappNotifyBtn').href = buildWhatsAppUrl(notifyMsg);
+      document.getElementById('receiptEmailNotifyBtn').href =
+        `mailto:${appState.organizer.email}?subject=${encodeURIComponent('Gift Notification ' + refId)}&body=${encodeURIComponent(notifyMsg)}`;
+
+      document.getElementById('donateStep1').classList.add('hidden');
+      document.getElementById('donateStep2').classList.remove('hidden');
+    }
+
+    // Create Project Modal Logic
+    function openCreateModal() {
+      document.getElementById('createProjectModal').classList.remove('hidden');
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createProjectModal').classList.add('hidden');
+    }
+
+    function submitNewProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('newProjTitle').value.trim();
+      const goalUSD = Math.max(20, Number(document.getElementById('newProjGoal').value) || 450);
+      const raisedUSD = Math.max(0, Number(document.getElementById('newProjRaised').value) || 0);
+      const category = document.getElementById('newProjCategory').value;
+      const description = document.getElementById('newProjDesc').value.trim();
+
+      appState.projects.unshift({
+        id: 'proj-' + Date.now(),
+        title,
+        category,
+        raisedUSD,
+        goalUSD,
+        description
+      });
+      saveState();
+      renderAll();
+      closeCreateModal();
+      e.target.reset();
+      showToast('New fundraiser project published live!');
+    }
+
+    // Settings Modal Logic
+    function openSettingsModal() {
+      const org = appState.organizer;
+      document.getElementById('setRecipientName').value = org.recipientName;
+      document.getElementById('setWhatsapp').value = org.whatsapp;
+      document.getElementById('setEmail').value = org.email;
+      document.getElementById('setWise').value = org.wise;
+      document.getElementById('setPaypal').value = org.paypal;
+      document.getElementById('setSwift').value = org.swift;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveOrganizerSettings(e) {
+      e.preventDefault();
+      appState.organizer = {
+        recipientName: document.getElementById('setRecipientName').value.trim(),
+        whatsapp: document.getElementById('setWhatsapp').value.trim(),
+        email: document.getElementById('setEmail').value.trim(),
+        wise: document.getElementById('setWise').value.trim(),
+        paypal: document.getElementById('setPaypal').value.trim(),
+        swift: document.getElementById('setSwift').value.trim()
+      };
+      saveState();
+      renderAll();
+      closeSettingsModal();
+      showToast('Organizer settings saved!');
+    }
+
+    // Share Appeal Helper
+    function shareAppeal(projectName) {
+      const title = projectName || "Kisii Children's December Relief";
+      const text = `Help bring warm December meals, clothes & school care to orphaned children in Kisii, Kenya (${title}). Contact WhatsApp ${appState.organizer.whatsapp} or support online:`;
+      const url = window.location.href;
+
+      if (navigator.share) {
+        navigator.share({ title, text, url }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(`${text} ${url}`);
+        showToast('Appeal link & message copied to share!');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Initialize
+    renderAll();
+  </script>
+</body>
+</html>
