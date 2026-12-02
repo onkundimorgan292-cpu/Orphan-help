@@ -219,7 +219,7 @@
         <div class="relative rounded-2xl overflow-hidden gold-border gold-glow bg-card group">
           <div class="aspect-[4/5] w-full overflow-hidden bg-zinc-900">
             <img id="heroShowcaseImg"
-              src="25381.jpg"
+              src="photos/1796220975395.jpg"
               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80';"
               alt="Children sharing a meal together in Kisii, Kenya"
               class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-[1.02]" />
@@ -723,7 +723,7 @@
       },
       heroRaisedUSD: 145,
       heroGoalUSD: 1200,
-      heroPhoto: '25381.jpg',
+      heroPhoto: 'photos/1796220975395.jpg',
       projects: [
         {
           id: 'proj-1',
@@ -750,17 +750,19 @@
       ]
     };
 
-    let appState = JSON.parse(localStorage.getItem('kisii_relief_state_v2')) || DEFAULT_STATE;
-    // Ensure provided WhatsApp number is enforced if default
+    let appState = JSON.parse(localStorage.getItem('kisii_relief_state_v3')) || DEFAULT_STATE;
     if (!appState.organizer.whatsapp || appState.organizer.whatsapp === '+254700000000') {
       appState.organizer.whatsapp = '+254788245106';
+    }
+    if (!appState.heroPhoto || appState.heroPhoto === '25381.jpg') {
+      appState.heroPhoto = 'photos/1796220975395.jpg';
     }
 
     let activeGiftFrequency = 'Once';
     let activeProjectTitle = 'December Joy & Daily Meals Drive';
 
     function saveState() {
-      localStorage.setItem('kisii_relief_state_v2', JSON.stringify(appState));
+      localStorage.setItem('kisii_relief_state_v3', JSON.stringify(appState));
     }
 
     function formatMoney(usdAmount) {
